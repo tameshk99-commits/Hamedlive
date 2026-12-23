@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.webmanifest">
+<title>HAMED LIVE</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f31;--muted:#9aabc2;--line:#26364d;--green:#36d399;--amber:#f6c453;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101c2d);color:#eef5ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
+main{max-width:850px;margin:auto;padding:18px 14px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;font-size:25px;letter-spacing:1px}.sub,.muted{color:var(--muted);font-size:13px}.pill{border:1px solid #256b57;color:#83f0c3;padding:6px 10px;border-radius:99px;font-size:12px}
+.card{background:#131f31;border:1px solid var(--line);border-radius:17px;padding:15px;margin-top:14px;box-shadow:0 8px 25px #0002}
+h2{font-size:17px;margin:0 0 12px}label{display:block;font-size:13px;color:#c6d3e4;margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid #31445e;background:#0d1726;color:#fff;border-radius:10px;padding:11px;font:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+button{border:0;border-radius:11px;background:var(--green);color:#06271c;font-weight:800;padding:12px 15px;font-size:14px;width:100%;margin-top:12px}
+button.secondary{background:#25364c;color:#eaf2ff}.score{font-size:28px;font-weight:900;text-align:center;margin:8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0d1726;border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font-size:19px}.stat small{color:var(--muted)}
+.result{line-height:1.9;font-size:14px}.tag{display:inline-block;padding:4px 8px;border-radius:8px;background:#26364c;margin:3px;font-size:12px}.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}
+footer{color:#7f91aa;font-size:12px;text-align:center;margin:18px 0}
+@media(max-width:430px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{font-size:21px}}
+</style></head>
+<body><main>
+<div class="top"><div><div class="brand">HAMED LIVE</div><div class="sub">تحلیل زنده فوتبال واقعی · نسخه آزمایشی ۰.۱</div></div><span class="pill">موبایل‌فرست</span></div>
+<section class="card">
+<h2>۱) اطلاعات مسابقه</h2>
+<div class="grid">
+<div><label>تیم میزبان</label><input id="home" placeholder="مثلاً Arsenal"></div>
+<div><label>تیم مهمان</label><input id="away" placeholder="مثلاً Chelsea"></div>
+<div><label>دقیقه بازی</label><input id="minute" type="number" min="0" max="130" value="35"></div>
+<div><label>وضعیت بازی</label><select id="status"><option>در جریان</option><option>نیمه اول</option><option>بین دو نیمه</option><option>نیمه دوم</option><option>وقت اضافه</option></select></div>
+</div>
+<div class="score"><span id="hs">0</span> — <span id="as">0</span></div>
+<div class="grid">
+<div><label>گل میزبان</label><input id="homeGoals" type="number" min="0" value="0"></div>
+<div><label>گل مهمان</label><input id="awayGoals" type="number" min="0" value="0"></div>
+</div>
+</section>
+<section class="card">
+<h2>۲) آمار زنده (از وانیکس یا منبع معتبر وارد کن)</h2>
+<div class="grid3">
+<div><label>مالکیت میزبان %</label><input id="possH" type="number" min="0" max="100" placeholder="55"></div>
+<div><label>شوت میزبان</label><input id="shotsH" type="number" min="0" placeholder="8"></div>
+<div><label>در چارچوب میزبان</label><input id="sotH" type="number" min="0" placeholder="3"></div>
+<div><label>مالکیت مهمان %</label><input id="possA" type="number" min="0" max="100" placeholder="45"></div>
+<div><label>شوت مهمان</label><input id="shotsA" type="number" min="0" placeholder="5"></div>
+<div><label>در چارچوب مهمان</label><input id="sotA" type="number" min="0" placeholder="2"></div>
+<div><label>کرنر میزبان</label><input id="cornersH" type="number" min="0" placeholder="4"></div>
+<div><label>کرنر مهمان</label><input id="cornersA" type="number" min="0" placeholder="2"></div>
+<div><label>کارت قرمز</label><input id="reds" type="number" min="0" placeholder="0"></div>
+</div>
+<label>اتفاقات مهم / مصدومیت / تعویض / فشار اخیر</label><textarea id="notes" rows="2" placeholder="مثلاً میزبان در ۱۰ دقیقه اخیر ۳ شوت داشته..."></textarea>
+<button onclick="analyze()">تحلیل مسابقه</button>
+<button class="secondary" onclick="saveLog()">ثبت در سابقه</button>
+</section>
+<section class="card" id="output" hidden>
+<h2>۳) گزارش تحلیل HAMED LIVE</h2><div id="report" class="result"></div>
+</section>
+<section class="card">
+<h2>۴) ورود تصویر / اسکرین‌شات وانیکس</h2>
+<div class="muted">تصویر را انتخاب کن تا برای بررسی دستی آماده باشد. در این نسخه OCR خودکار فعال نیست؛ عددهای تصویر را در فرم بالا وارد کن یا تصویر را همین‌جا در گفت‌وگو بفرست.</div>
+<input id="shot" type="file" accept="image/*">
+<img id="preview" alt="" style="display:none;width:100%;border-radius:12px;margin-top:10px">
+</section>
+<section class="card">
+<h2>۵) سابقه تحلیل‌ها</h2><div id="history" class="muted">هنوز گزارشی ثبت نشده است.</div>
+<button class="secondary" onclick="exportCSV()">خروجی CSV</button>
+</section>
+<footer>این ابزار نسخه اولیه تحلیلی است؛ داده زنده را از وانیکس به‌طور خودکار نمی‌خواند و هیچ شرطی ثبت نمی‌کند.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+["homeGoals","awayGoals"].forEach(id=>$(id).addEventListener("input",()=>{$("hs").textContent=$("homeGoals").value||0;$("as").textContent=$("awayGoals").value||0}));
+function n(id){return Number($(id).value)||0}
+function analyze(){
+ const m=n("minute"), hg=n("homeGoals"), ag=n("awayGoals"), sh=n("shotsH"),sa=n("shotsA"), th=n("sotH"),ta=n("sotA"),ch=n("cornersH"),ca=n("cornersA"),ph=n("possH"),pa=n("possA"),red=n("reds");
+ const home=$("home").value||"میزبان",away=$("away").value||"مهمان";
+ const h=th*2+sh*.35+ch*.45+ph*.025, a=ta*2+sa*.35+ca*.45+pa*.025;
+ const diff=h-a, leader=diff>1.25?home:diff< -1.25?away:"هیچ‌کدام برتری آماری روشنی ندارند";
+ const total=hg+ag, remain=Math.max(0,90-m), pace=(sh+sa)/Math.max(1,m)*90;
+ let pressure=pace>18?"بالا":pace>10?"متوسط":"پایین";
+ let confidence=(sh+sa>=10 && m>=20)? "متوسط":"پایین؛ داده محدود";
+ let alerts=[];
+ if(red>0)alerts.push("کارت قرمز ثبت شده؛ ارزیابی تعادل تیم‌ها باید با ترکیب نفرات بازبینی شود.");
+ if(th+ta===0)alerts.push("شوت در چارچوب وارد نشده؛ ارزیابی تهدید دروازه ناقص است.");
+ if(ph+pa && Math.abs(ph+pa-100)>8)alerts.push("مجموع مالکیت دو تیم نزدیک ۱۰۰٪ نیست؛ ورودی مالکیت را بررسی کن.");
+ if(!sh&&!sa)alerts.push("آمار شوت وارد نشده؛ نتیجه تحلیل صرفاً مقدماتی است.");
+ const text=`<p><b>${home} – ${away}</b> | دقیقه ${m} | نتیجه ${hg}-${ag}</p>
+ <div class="stats"><div class="stat"><b>${leader===home?"میزبان":leader===away?"مهمان":"متعادل"}</b><small>برتری آماری تقریبی</small></div><div class="stat"><b>${pressure}</b><small>ریتم شوت‌زنی</small></div><div class="stat"><b>${confidence}</b><small>کیفیت داده</small></div></div>
+ <p><b>ارزیابی جریان بازی:</b> شاخص فشار ساده میزبان ${h.toFixed(1)} و مهمان ${a.toFixed(1)} است. این شاخص مدل آماری اختصاصی و ابتدایی است، نه xG رسمی.</p>
+ <p><b>وضعیت گل‌ها:</b> مجموع گل فعلی ${total}. نرخ شوت ثبت‌شده معادل حدود ${pace.toFixed(1)} شوت در ۹۰ دقیقه است؛ این نرخ به‌تنهایی احتمال گل را تعیین نمی‌کند.</p>
+ <p><b>نکته درباره پیش‌بینی:</b> بدون xG، کیفیت موقعیت‌ها، زمان دقیق رویدادها و داده تاریخی تیم‌ها، احتمال عددی گل بعدی قابل اتکا نیست. از ارائه درصد ساختگی خودداری می‌شود.</p>
+ ${alerts.length?'<p class="warn"><b>هشدارها:</b><br>'+alerts.join("<br>")+'</p>':'<p class="good">ورودی‌های پایه ثبت شده‌اند؛ برای نتیجه دقیق‌تر آمار کامل‌تر لازم است.</p>'}
+ <p><b>یادداشت کاربر:</b> ${$("notes").value||"—"}</p>`;
+ $("report").innerHTML=text;$("output").hidden=false;window.lastReport={time:new Date().toISOString(),home,away,minute:m,score:`${hg}-${ag}`,leader,pressure,confidence,notes:$("notes").value};
+}
+function getLogs(){try{return JSON.parse(localStorage.getItem("hamedLiveLogs")||"[]")}catch(e){return []}}
+function saveLog(){if(!window.lastReport)analyze();let a=getLogs();a.unshift(window.lastReport);localStorage.setItem("hamedLiveLogs",JSON.stringify(a.slice(0,100)));renderLogs()}
+function renderLogs(){let a=getLogs();$("history").innerHTML=a.length?a.map(x=>`<div style="padding:8px 0;border-bottom:1px solid #26364d">${new Date(x.time).toLocaleString("fa-IR")} · ${x.home} ${x.score} ${x.away} · ${x.leader}</div>`).join(""):"هنوز گزارشی ثبت نشده است."}
+function exportCSV(){let a=getLogs();let rows=[["time","home","away","minute","score","leader","pressure","confidence"],...a.map(x=>[x.time,x.home,x.away,x.minute,x.score,x.leader,x.pressure,x.confidence])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\n");let b=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download="hamed-live-history.csv";l.click();URL.revokeObjectURL(u)}
+$("shot").addEventListener("change",e=>{let f=e.target.files[0];if(f){$("preview").src=URL.createObjectURL(f);$("preview").style.display="block"}});
+renderLogs();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
